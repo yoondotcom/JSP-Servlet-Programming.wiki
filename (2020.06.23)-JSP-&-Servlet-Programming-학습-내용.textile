@@ -4,16 +4,19 @@
 
 *질의 문자열 전송규칙*
 - name=value 형식으로 전달되며, 여러개의 name=value쌍이 있을 때는 &를 구분자로 사용
-ex) id=guest&name=Amy
+ex) 
+<pre><code>id=guest&name=Amy</code></pre>
 - 영문자, 숫자, 일부 특수문자는 그대로 전달되고, 이를 제외한 나머지 문자는 % 기호와 함께 16진수로 바뀌어 전달
-ex) id=guest&name=%C8%AB%B1%E6%B5%BF
+ex) 
+<pre><code>id=guest&name=%C8%AB%B1%E6%B5%BF</code></pre>
 - 공백문자는 + 기호로 변경되어 전달
-ex) id=guest&name=John+Smith
+ex) 
+<pre><code>id=guest&name=John+Smith</code></pre>
 
 *HTML 입력양식*
 - HTML에서 지원하는 <form>태그는 웹상에서 입력양식을 제공하려고 할 때 사용하는 태그로서, 다양한 GUI 컴포넌트로 구성된 입력양식을 출력
 - <form>태그 사용 방법
-<form action="서버프로그램 경로" method="요청방식">
+<pre><code><form action="서버프로그램 경로" method="요청방식"></code></pre>
 
 *요청방식에 따른 처리*
 - GET 방식으로 처리(서버의 데이터를 단순히 가져오는 작업을 수행하기 위한 방식)
