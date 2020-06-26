@@ -1,0 +1,62 @@
+*상태정보*
+- 클라이언트나 서버에서 계속된 요청애서 사용할 수 있도록 저장한 정보
+- 상태정보를 유지하기 위해 정보를 등록할 때 : setAttribute()
+- 등록된 정보를 추출할 때 : getAttribute()
+- 등록된 정보를 정보를 삭제하려  때 : removeAttribute()
+- 저장 위치와 저장 기간에 따라 분류
+
+*클라이언트 측에 저장 기술*
+- 웹 브라우저에 저장하는 것을 의미
+- 쿠키(Cookie)
+ㄴ javax.servlet.http.Cookie
+
+*서버 측에 저장 기술*
+- 서버의 힙 메모리 영역에 만들어진 객체에 상태정보를 저장하는 것
+ㄴ javax.servlet.ServletContext(서버 시작시 생성 / 서버 종료시 삭제)
+ㄴ javax.servlet.HttpSession(클라이언트 접속 시 생성 / 클라이언트 접속 종료 시 생성)
+ㄴ javax.servlet.HttpServletRequest(요청이 들어올 때 마다생성 / 응답시 삭제)
+
+* 유지기간 분류
+- 웹 애플리케이션 단위 유지
+ㄴ javax.servlet.ServletContext
+- 클라이언트 단위 유지
+ㄴ javax.servlet.http.Cookie
+ㄴ javax.servlet.HttpSession
+- 요청단위 유지
+ㄴ javax.servlet.HttpServletRequest
+
+*ServletContext*
+- 서블릿 컨테이너와 통신하기 위해서 사용되는 메소드를 지원하는 인터페이스
+- 서블릿 컨테이너가 시작될 때 웹서버에 등록된 웹 애플리케이션 단위로 자동생성
+- 서버 정보 추출, 로그 기록, 웹 애플리케이션 단위 정보유지
+ㄴ 변수 설정
+<pre><code>
+<context-param> // 객체에 변수 설정
+<param-name>contextConfig</param-name> // 변수 이름 설정
+<param-value>/WEB-INF/context.xml</param-value> // 변수 값 설정
+</context-param>
+</code></pre>
+
+*Cookie*
+- 텍스트 형태의 데이터를 클라이언트 측에 저장하는 상태정보 유지기술
+- name=value 형식으로 구성
+- ASCII 문자만 사용하며, name 수정 불가
+
+*세션(Session)*
+- HTTP 기반으로 동작하는 클라이언트가 서버에 정보를 요청할 때 생성되는 상태정보
+- HttpSesstion 인터페이스 객체로 표현
+- 클라이언트 단위로 서버에서 생성
+
+*HttpServletRequest*
+- 한번의 요청으로 실행된 페이지 간에 데이터를 공유
+- getSession() 메소드로 HttpSession 반환
+
+*HttpServletResponse*
+- 다른 웹 애플리케이션의 파일로 요청을 재지정 할 수도 있고, 다른 웹 서버의 자원으로 요청을 재지정 가능
+ㄴ sendRedirect(String location) // location에 설정된 자원으로 요청을 재지정
+ㄴ encodeRedirect(String url)  // url에 설정된 URL문자열에 세션 ID 정보를 추가하여 요청 재지정
+
+*RequestDispatcher*
+- 요청을 재지정하는 자원이 반드시 현재 자원과 동일한 웹 애플리케이션에 있어야함
+ㄴ forward(ServletRequest request, ServletResponse response)  // 요청을 다른 자원으로 넘김
+ㄴ include(ServletRequest request, ServletResponse response)  // 다른 자원의 처리 결과를 현재 페이지에 포함
