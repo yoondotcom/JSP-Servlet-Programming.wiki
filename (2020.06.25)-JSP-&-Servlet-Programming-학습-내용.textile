@@ -61,3 +61,26 @@ ex) example1.jsp -> example1_jsp.java -> example1_jsp.class
 ㄴ 스크립트릿 <%   %> : JSP 페이지가 요청될 때 마다 수행되어야 하는 자바 코드를 추가하고자 할 때 사용
 ㄴ 표현식 <%=  %> : 동적인 데이터를 응답 결과에 퐇마하기 위해 사용
 ㄴ 선언문 <%!   %> : JSP 페이지 내의 스크립트 코드에서 사용할 멤버 변수를 선언하거나 메소드를 정의하고자 할 때 사용
+
+*JSP의 내장 객체*
+- request
+ㄴ 타입 : javax.servlet.http.HttpServletRequest 
+ㄴ 요청정보 처리 객체
+- response
+ㄴ 타입 : javax.servlet.http.HttpServletResponse
+ㄴ 응답정보 처리 객체
+- session
+ㄴ 타입 : javax.servlet.http.HttpSession 
+ㄴ 상태정보 유지 객체
+- application
+ㄴ 타입 : javax.servlet.ServletContext
+ㄴ 상태정보 유지 객체
+- config
+ㄴ 타입 : javax.servlet.ServletConfig
+ㄴ 서블릿 정보 추출 객체
+-  out
+ㄴ 타입 : javax.servlet.jsp.JspWriter
+ㄴ 출력 처리 객체
+- pageContext
+ㄴ 타입 : javax.servlet.jsp.PageContext
+ㄴ JSP 페이지 처리 객체
